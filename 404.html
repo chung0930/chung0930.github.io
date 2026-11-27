@@ -1,1 +1,428 @@
-404 Not Found 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="找不到您要造訪的頁面，該網址可能已變更、移除或輸入有誤。">
+  <title>404 找不到頁面</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-active: #1e3a8a;
+      --accent-contrast: #ffffff;
+      --secondary-hover: #e2e8f0;
+      --secondary-active: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --focus-ring: #2563eb;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --max-width: 40rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-subtle: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-active: #3b82f6;
+        --accent-contrast: #0b1120;
+        --secondary-hover: #273549;
+        --secondary-active: #334155;
+        --success-bg: #052e16;
+        --success-text: #86efac;
+        --success-border: #166534;
+        --focus-ring: #93c5fd;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-5) var(--space-4);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .error-card {
+      width: 100%;
+      max-width: var(--max-width);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin: 0 0 var(--space-3);
+      padding: var(--space-1) var(--space-3);
+      border-radius: 999px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .error-code {
+      margin: 0;
+      font-size: clamp(4rem, 15vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    h1 {
+      margin: var(--space-3) 0 var(--space-2);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      margin: 0 0 var(--space-5);
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .path-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding: var(--space-3) var(--space-4);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .path-info {
+      min-width: 0;
+      flex: 1 1 14rem;
+    }
+
+    .path-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-1);
+    }
+
+    .path-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 80ms ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      background-color: var(--accent-active);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--secondary-hover);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      background-color: var(--secondary-active);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-copy {
+      min-height: 2.5rem;
+      padding: 0.5rem 0.875rem;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .btn-copy[data-copied="true"] {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .help-section {
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border);
+    }
+
+    .help-section h2 {
+      margin: 0 0 var(--space-3);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .help-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .help-list li + li {
+      margin-top: var(--space-2);
+    }
+
+    @media (max-width: 480px) {
+      .actions .btn {
+        width: 100%;
+      }
+
+      .btn-copy {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="error-card">
+    <p class="status-badge">HTTP 404 · NOT FOUND</p>
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1>找不到您要造訪的頁面</h1>
+    <p class="lead">這個網址可能已經變更、頁面已被移除，或是連結拼寫有誤。</p>
+
+    <div class="path-panel">
+      <div class="path-info">
+        <span class="path-label">請求的網址路徑</span>
+        <code class="path-value" id="requested-path">/</code>
+      </div>
+      <button type="button" class="btn btn-secondary btn-copy" id="copy-url-btn">複製完整網址</button>
+      <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <nav class="actions" aria-label="錯誤頁面導覽">
+      <a href="/" class="btn btn-primary">返回首頁</a>
+      <button type="button" class="btn btn-secondary" id="back-btn">返回上一頁</button>
+    </nav>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">您可以嘗試以下方式</h2>
+      <ul class="help-list">
+        <li>檢查瀏覽器網址列中的拼字、斜線或英文字母大小寫是否正確。</li>
+        <li>點擊「返回首頁」，從網站主選單重新尋找您需要的內容。</li>
+        <li>若您是透過舊書籤或外部連結連入，該頁面可能已移動或封存。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var pathEl = document.getElementById("requested-path");
+      var copyBtn = document.getElementById("copy-url-btn");
+      var copyStatus = document.getElementById("copy-status");
+      var backBtn = document.getElementById("back-btn");
+      var resetTimer = null;
+
+      if (pathEl) {
+        var currentPath = window.location.pathname + window.location.search;
+        pathEl.textContent = currentPath || "/";
+      }
+
+      if (backBtn) {
+        if (window.history.length <= 1) {
+          backBtn.disabled = true;
+          backBtn.title = "目前分頁沒有可返回的上一頁紀錄";
+        } else {
+          backBtn.addEventListener("click", function () {
+            window.history.back();
+          });
+        }
+      }
+
+      function announceCopy(buttonLabel, liveMessage, copied) {
+        if (!copyBtn) return;
+        copyBtn.textContent = buttonLabel;
+        if (copied) {
+          copyBtn.setAttribute("data-copied", "true");
+        } else {
+          copyBtn.removeAttribute("data-copied");
+        }
+        if (copyStatus) {
+          copyStatus.textContent = liveMessage;
+        }
+        if (resetTimer) {
+          clearTimeout(resetTimer);
+        }
+        resetTimer = setTimeout(function () {
+          copyBtn.textContent = "複製完整網址";
+          copyBtn.removeAttribute("data-copied");
+          if (copyStatus) {
+            copyStatus.textContent = "";
+          }
+        }, 2500);
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var fullUrl = window.location.href;
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(fullUrl).then(
+              function () {
+                announceCopy("已複製網址", "已將目前完整網址複製到剪貼簿。", true);
+              },
+              function () {
+                var ok = fallbackCopy(fullUrl);
+                if (ok) {
+                  announceCopy("已複製網址", "已將目前完整網址複製到剪貼簿。", true);
+                } else {
+                  announceCopy("複製失敗", "無法自動複製，請手動從網址列複製。", false);
+                }
+              }
+            );
+          } else {
+            var ok = fallbackCopy(fullUrl);
+            if (ok) {
+              announceCopy("已複製網址", "已將目前完整網址複製到剪貼簿。", true);
+            } else {
+              announceCopy("複製失敗", "無法自動複製，請手動從網址列複製。", false);
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
